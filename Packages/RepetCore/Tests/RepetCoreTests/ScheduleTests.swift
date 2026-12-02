@@ -8,7 +8,7 @@ final class ScheduleTests: XCTestCase {
 
     override func setUpWithError() throws {
         repo = TutorRepository(storage: InMemoryStorage())
-        try repo.register(name: "Глеб", email: "g@t.ru", password: "123456")
+        try repo.register(name: "Герман", email: "g@t.ru", password: "123456")
         student = try repo.addStudent(fullName: "Анна Смирнова", subject: "Математика")
     }
 

@@ -7,9 +7,9 @@ final class AuthTests: XCTestCase {
     override func setUp() { repo = TutorRepository(storage: InMemoryStorage()) }
 
     func testRegisterLogsInTutor() throws {
-        let t = try repo.register(name: "Глеб", email: "Gleb@Mail.ru", password: "secret1")
+        let t = try repo.register(name: "Герман", email: "German@Mail.ru", password: "secret1")
         XCTAssertEqual(repo.currentTutor, t)
-        XCTAssertEqual(t.email, "gleb@mail.ru")
+        XCTAssertEqual(t.email, "german@mail.ru")
         XCTAssertNotEqual(t.passwordHash, "secret1", "Пароль не хранится в открытом виде")
     }
 
@@ -41,6 +41,13 @@ final class AuthTests: XCTestCase {
         }
         try repo.login(email: "a@b.ru", password: "123456")
         XCTAssertNotNil(repo.currentTutor)
+    }
+
+    func testUpdateTutorName() throws {
+        try repo.register(name: "Старое имя", email: "a@b.ru", password: "123456")
+        try repo.updateTutorName("Герман Григорьев")
+        XCTAssertEqual(repo.currentTutor?.name, "Герман Григорьев")
+        XCTAssertThrowsError(try repo.updateTutorName("  "))
     }
 
     func testActionsRequireLogin() {

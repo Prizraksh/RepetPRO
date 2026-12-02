@@ -7,7 +7,7 @@ final class AppViewModelTests: XCTestCase {
     func testRegisterAndDemoData() {
         let vm = AppViewModel(storage: InMemoryStorage())
         XCTAssertFalse(vm.isLoggedIn)
-        XCTAssertTrue(vm.register(name: "Глеб", email: "g@t.ru", password: "123456"))
+        XCTAssertTrue(vm.register(name: "Герман", email: "g@t.ru", password: "123456"))
         XCTAssertTrue(vm.isLoggedIn)
         vm.loadDemoData()
         XCTAssertNil(vm.errorMessage)

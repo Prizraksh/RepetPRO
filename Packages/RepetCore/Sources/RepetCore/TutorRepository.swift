@@ -45,6 +45,16 @@ public final class TutorRepository {
         return tutor
     }
 
+    /// Изменение имени преподавателя в профиле.
+    public func updateTutorName(_ name: String) throws {
+        let tid = try requireTutor()
+        let name = name.trimmingCharacters(in: .whitespaces)
+        guard !name.isEmpty else { throw RepetError.emptyName }
+        guard let i = data.tutors.firstIndex(where: { $0.id == tid }) else { throw RepetError.notFound }
+        data.tutors[i].name = name
+        try persist()
+    }
+
     public func logout() throws {
         data.currentTutorId = nil
         try persist()

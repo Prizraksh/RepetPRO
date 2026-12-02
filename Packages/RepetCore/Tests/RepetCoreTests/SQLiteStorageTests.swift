@@ -4,7 +4,7 @@ import XCTest
 final class SQLiteStorageTests: XCTestCase {
     private func makeFilledRepo(_ storage: DataStorage) throws -> (TutorRepository, Student, Lesson, Homework) {
         let repo = TutorRepository(storage: storage)
-        try repo.register(name: "Глеб", email: "g@t.ru", password: "123456")
+        try repo.register(name: "Герман", email: "g@t.ru", password: "123456")
         let s = try repo.addStudent(fullName: "Анна Смирнова", subject: "Математика", phone: "+7 900", goal: "ЕГЭ")
         var l = Lesson(tutorId: repo.currentTutor!.id, studentId: s.id, start: Date(timeIntervalSince1970: 1_800_000_000),
                        format: .offline, topic: "Интегралы", price: 1700)

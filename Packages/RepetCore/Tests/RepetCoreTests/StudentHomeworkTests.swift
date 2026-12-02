@@ -6,7 +6,7 @@ final class StudentHomeworkTests: XCTestCase {
 
     override func setUpWithError() throws {
         repo = TutorRepository(storage: InMemoryStorage())
-        try repo.register(name: "Глеб", email: "g@t.ru", password: "123456")
+        try repo.register(name: "Герман", email: "g@t.ru", password: "123456")
     }
 
     func testAddAndEditStudent() throws {
@@ -56,10 +56,10 @@ final class StudentHomeworkTests: XCTestCase {
         let url = FileManager.default.temporaryDirectory.appendingPathComponent("repet-\(UUID()).json")
         let storage = JSONFileStorage(url: url)
         let r1 = TutorRepository(storage: storage)
-        try r1.register(name: "Глеб", email: "g@t.ru", password: "123456")
+        try r1.register(name: "Герман", email: "g@t.ru", password: "123456")
         try r1.addStudent(fullName: "Анна", subject: "Математика")
         let r2 = TutorRepository(storage: JSONFileStorage(url: url))
-        XCTAssertEqual(r2.currentTutor?.name, "Глеб")
+        XCTAssertEqual(r2.currentTutor?.name, "Герман")
         XCTAssertEqual(r2.students().map(\.fullName), ["Анна"])
     }
 }
