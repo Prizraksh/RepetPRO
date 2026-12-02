@@ -11,7 +11,7 @@ final class AppViewModel: ObservableObject {
 
     let repo: TutorRepository
 
-    init(storage: DataStorage = JSONFileStorage.default()) {
+    init(storage: DataStorage = SQLiteStorage.default()) {
         repo = TutorRepository(storage: storage)
     }
 

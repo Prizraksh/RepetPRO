@@ -134,7 +134,12 @@ public final class TutorRepository {
     }
 
     public func deleteLesson(_ id: UUID) throws {
-        data.lessons.removeAll { $0.id == id && $0.tutorId == data.currentTutorId }
+        let tid = data.currentTutorId
+        data.lessons.removeAll { $0.id == id && $0.tutorId == tid }
+        // задания остаются у ученика, но теряют привязку к удалённому занятию
+        for i in data.homeworks.indices where data.homeworks[i].lessonId == id {
+            data.homeworks[i].lessonId = nil
+        }
         try persist()
     }
 

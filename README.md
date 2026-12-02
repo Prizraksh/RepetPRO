@@ -28,8 +28,9 @@ RepetPRO/
 │   │   ├── TutorRepository.swift   единая точка доступа к данным
 │   │   ├── ScheduleValidator.swift проверка пересечений занятий
 │   │   ├── AuthService.swift       валидация и хеширование пароля (SHA-256)
+│   │   ├── SQLiteStorage.swift     хранение в БД SQLite (таблицы, FK, индексы)
 │   │   └── Persistence.swift       протокол DataStorage, JSON и InMemory-хранилища
-│   └── Tests/RepetCoreTests/    ← 17 unit-тестов
+│   └── Tests/RepetCoreTests/    ← 22 unit-теста
 ├── RepetPRO/
 │   ├── ViewModels/AppViewModel.swift  ← ViewModel
 │   └── Views/                         ← View (SwiftUI)
@@ -40,7 +41,22 @@ RepetPRO/
 - **Model** (`RepetCore`) ничего не знает об интерфейсе, поэтому тестируется на macOS командой `swift test`.
 - **ViewModel** (`AppViewModel`) вызывает модель, публикует изменения (`@Published`) и превращает ошибки в сообщения для пользователя.
 - **View** (SwiftUI) только отображает состояние и передаёт действия во ViewModel.
-- **Repository** + **протокол хранилища** (паттерн Strategy) позволяют подменять JSON-файл хранилищем в памяти в тестах.
+- **Repository** + **протокол хранилища** (паттерн Strategy): в приложении используется `SQLiteStorage`, в тестах — БД в памяти (`:memory:`) или `InMemoryStorage`.
+
+## База данных (SQLite)
+
+```
+tutors      (id PK, name, email UNIQUE, password_hash)
+students    (id PK, tutor_id FK→tutors, full_name, subject, grade, phone,
+             parent_contact, goal, price_per_lesson, is_archived, created_at)
+lessons     (id PK, tutor_id FK→tutors, student_id FK→students, start_at,
+             duration_min CHECK>0, format, status, topic, notes, is_paid, price)
+homeworks   (id PK, tutor_id FK→tutors, student_id FK→students,
+             lesson_id FK→lessons NULL, title, details, status, score, comment, created_at)
+app_session (key PK, value)          -- текущий вошедший преподаватель
+```
+
+Внешние ключи включены (`PRAGMA foreign_keys = ON`), есть индексы по `tutor_id`/`start_at`. Сохранение выполняется одной транзакцией: при ошибке изменения откатываются целиком.
 
 ## Запуск
 
@@ -57,7 +73,7 @@ open RepetPRO.xcodeproj
 ## Тесты
 
 ```bash
-cd Packages/RepetCore && swift test     # 17 unit-тестов модели
+cd Packages/RepetCore && swift test     # 22 unit-теста модели и БД
 xcodebuild test -project RepetPRO.xcodeproj -scheme RepetPRO \
   -destination 'platform=iOS Simulator,name=iPhone 17'   # + тесты ViewModel
 ```
