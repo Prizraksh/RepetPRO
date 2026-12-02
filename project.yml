@@ -45,5 +45,8 @@ schemes:
       targets:
         RepetPRO: all
         RepetPROTests: [test]
+    run:
+      commandLineArguments:
+        "-demo": true
     test:
       targets: [RepetPROTests]
