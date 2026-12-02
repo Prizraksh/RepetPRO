@@ -4,6 +4,8 @@ iOS-приложение для частного репетитора: карт�
 
 Учебный проект по курсу «Управление жизненным циклом ПО» (ИГЭУ, гр. 1-41м, Г.О. Григорьев).
 
+[![CI](https://github.com/Prizraksh/RepetPRO/actions/workflows/ci.yml/badge.svg)](https://github.com/Prizraksh/RepetPRO/actions) · **Доска задач:** [GitHub Projects — РепетПРО](https://github.com/users/Prizraksh/projects/4) · **Этапы:** [Milestones](https://github.com/Prizraksh/RepetPRO/milestones)
+
 | Мой день | Ученики | Расписание | Карточка ученика | Задания |
 |---|---|---|---|---|
 | ![](docs/screenshots/02-my-day.png) | ![](docs/screenshots/03-students.png) | ![](docs/screenshots/04-schedule.png) | ![](docs/screenshots/07-student-card.png) | ![](docs/screenshots/05-homework.png) |
