@@ -86,6 +86,6 @@ xcodebuild test -project RepetPRO.xcodeproj -scheme RepetPRO \
 
 - User Stories оформлены как Issues, доска — GitHub Projects (статусы Todo, In Progress, Done).
 - Этапы: **MVP** → **Release 1** → **Release 2** → **Backlog** (milestones).
-- MVP разбит на 3 двухнедельных спринта.
+- Спринты по 2 недели с 01.09.2026 (поле Iteration): MVP — спринты 1–6, текущий спринт 7 — начало Release 1.
 - Коммиты ссылаются на задачи (`closes #N`), поэтому задача закрывается автоматически при попадании кода в `main`.
 - Требования к функции «Карточка ученика»: [docs/requirements-student-card.md](docs/requirements-student-card.md).
