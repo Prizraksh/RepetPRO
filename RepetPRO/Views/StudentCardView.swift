@@ -54,21 +54,39 @@ struct StudentCardView: View {
     }
 
     @ViewBuilder private func infoSections(_ s: Student) -> some View {
-        Section(isExpanded: $infoExpanded) {
-            row("Телефон", s.phone)
-            row("Контакт родителя", s.parentContact)
-            row("Добавлен", Theme.format(s.createdAt, "d MMMM yyyy"))
-        } header: { Text("Информация об ученике") }
-        Section(isExpanded: $studyExpanded) {
-            row("Предмет", s.subject)
-            row("Класс / уровень", s.grade)
-            row("Цель обучения", s.goal)
-            row("Стоимость занятия", Theme.rub(s.pricePerLesson))
-            let lessons = vm.repo.lessons(for: s.id)
-            row("Проведено занятий", "\(lessons.filter { $0.status == .done }.count)")
-            row("Невыполненных заданий", "\(vm.repo.homeworks(for: s.id, status: .assigned).count)")
-        } header: { Text("Учебные данные") }
-        .listStyle(.sidebar)
+        Section {
+            if infoExpanded {
+                row("Телефон", s.phone)
+                row("Контакт родителя", s.parentContact)
+                row("Добавлен", Theme.format(s.createdAt, "d MMMM yyyy"))
+            }
+        } header: { collapsibleHeader("Информация об ученике", $infoExpanded) }
+        Section {
+            if studyExpanded {
+                row("Предмет", s.subject)
+                row("Класс / уровень", s.grade)
+                row("Цель обучения", s.goal)
+                row("Стоимость занятия", Theme.rub(s.pricePerLesson))
+                let lessons = vm.repo.lessons(for: s.id)
+                row("Проведено занятий", "\(lessons.filter { $0.status == .done }.count)")
+                row("Невыполненных заданий", "\(vm.repo.homeworks(for: s.id, status: .assigned).count)")
+            }
+        } header: { collapsibleHeader("Учебные данные", $studyExpanded) }
+    }
+
+    /// Заголовок группы с шевроном: нажатие сворачивает и разворачивает группу.
+    private func collapsibleHeader(_ title: String, _ expanded: Binding<Bool>) -> some View {
+        Button { withAnimation { expanded.wrappedValue.toggle() } } label: {
+            HStack {
+                Text(title)
+                Spacer()
+                Image(systemName: "chevron.down")
+                    .rotationEffect(.degrees(expanded.wrappedValue ? 0 : -90))
+            }
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityIdentifier("group-\(title)")
     }
 
     private func row(_ title: String, _ value: String) -> some View {
@@ -77,7 +95,9 @@ struct StudentCardView: View {
 
     @ViewBuilder private func lessonsSection(_ s: Student) -> some View {
         Section {
-            Button { showAddLesson = true } label: { Label("Назначить занятие", systemImage: "calendar.badge.plus") }
+            if !s.isArchived {
+                Button { showAddLesson = true } label: { Label("Назначить занятие", systemImage: "calendar.badge.plus") }
+            }
             ForEach(vm.repo.lessons(for: s.id)) { l in
                 NavigationLink { LessonDetailView(lessonId: l.id) } label: {
                     VStack(alignment: .leading, spacing: 4) {

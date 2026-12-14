@@ -61,7 +61,7 @@ struct HomeworkRow: View {
             TextField("Оценка (1–5)", value: $score, format: .number).keyboardType(.numberPad)
             TextField("Комментарий", text: $comment)
             Button("Сохранить") {
-                vm.perform { try vm.repo.setHomeworkStatus(homework.id, .checked, score: score, comment: comment) }
+                vm.perform { try vm.repo.setHomeworkStatus(homework.id, .checked, score: min(max(score, 1), 5), comment: comment) }
             }
             Button("Отмена", role: .cancel) {}
         }
